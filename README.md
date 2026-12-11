@@ -87,3 +87,15 @@ from kickoff to deadline.
 ## What I'd build next
 Voice explanations with speech feedback, spaced-repetition scheduling across
 days, and a shareable mastery report for teachers.
+
+## Mini-eval (deterministic engine, run 11 Dec 2026)
+22 scripted cases on the sample material: per-concept grading of a complete
+explanation (must be "strong") and a vague one (must be "weak"), plus
+5 out-of-material questions (must be refused) and 5 in-material questions
+(must be answerable). Result: **22/22 passed**. Core logic tests: `node --test`
+(9 tests). AI grading is additionally constrained to the source passages and
+falls back to this engine whenever the model is unreachable or returns
+invalid JSON.
+
+## Screenshots
+![Feynman Loop](docs/screenshots/app.png)
