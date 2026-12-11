@@ -94,5 +94,5 @@ test('out-of-material questions are refused, in-material ones pass', () => {
 test('retrieve returns the most relevant passage first', () => {
   const chunks = core.chunkMaterial(MATERIAL);
   const hits = core.retrieve('limiting factor temperature rate', chunks, 2);
-  assert.ok(hits[0].chunk.text.toLowerCase().includes('limiting'));
+  assert.strictEqual(hits[0].chunk.section, 'Limiting factors');
 });

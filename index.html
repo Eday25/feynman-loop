@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feynman Loop — a tutor that checks real understanding</title>
+<meta name="description" content="Turn any study material into a tutor that teaches one concept at a time, makes you explain it back, names your gaps, and re-tests weak concepts with new questions.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔁</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">🔁</span>
+    <div><strong>Feynman Loop</strong><small>a tutor that checks real understanding</small></div>
+  </div>
+  <div class="top-actions">
+    <span id="engineBadge" class="badge" title="Which engine answered last">engine: ready</span>
+    <button id="settingsBtn" class="ghost" type="button">Settings</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Reading is not understanding.<br>Explaining is.</h1>
+    <p>Paste your own study material. Feynman Loop maps its concepts, teaches
+       one at a time from <em>your</em> text, then makes you explain it back —
+       and tells you exactly which ideas you missed. Weak concepts return
+       with a different question until you can teach them cleanly.</p>
+  </section>
+
+  <section id="stepMaterial" class="card">
+    <h2><span class="step">1</span> Your material</h2>
+    <p class="hint">Paste notes, a transcript or a chapter — or upload a
+      .txt, .md or .pdf file. Headings (## …) become concepts. Your material
+      stays in your browser; only passages needed for a question are sent
+      to the model.</p>
+    <textarea id="materialInput" rows="9"
+      placeholder="Paste your study material here… (at least a few paragraphs works best)"></textarea>
+    <div class="row wrap">
+      <button id="buildBtn" class="primary" type="button">Build my tutor</button>
+      <button id="sampleBtn" type="button">Try the sample material</button>
+      <label class="file-btn">Upload .txt / .md / .pdf
+        <input id="fileInput" type="file" accept=".txt,.md,.markdown,.pdf,text/plain,text/markdown,application/pdf" hidden>
+      </label>
+      <span id="materialStatus" class="status" role="status"></span>
+    </div>
+  </section>
+
+  <section id="stepConcepts" class="card hidden">
+    <h2><span class="step">2</span> Concept map</h2>
+    <p class="hint" id="conceptHint">Pick a concept. Weak ones are marked for re-test.</p>
+    <div id="conceptMap" class="concept-map"></div>
+    <div id="masteryReport" class="mastery"></div>
+  </section>
+
+  <section id="stepLearn" class="card hidden">
+    <h2><span class="step">3</span> <span id="learnTitle">Learn</span></h2>
+    <div id="teachBox" class="teach"></div>
+    <div id="citationBox" class="citations"></div>
+    <div class="question-box">
+      <p class="q-label">Now explain it back <span id="retestTag" class="tag hidden">re-test · new question</span></p>
+      <p id="questionText" class="question"></p>
+      <textarea id="answerInput" rows="5"
+        placeholder="Explain in your own words — don't copy the text above."></textarea>
+      <div class="row wrap">
+        <button id="gradeBtn" class="primary" type="button">Check my understanding</button>
+        <button id="flagBtn" class="ghost" type="button" title="This question is bad — give me another">⚑ Flag question</button>
+        <span id="gradeStatus" class="status" role="status"></span>
+      </div>
+    </div>
+    <div id="feedbackBox" class="feedback hidden"></div>
+  </section>
+
+  <section id="stepAsk" class="card hidden">
+    <h2><span class="step">4</span> Ask the tutor</h2>
+    <p class="hint">Answers come only from your material, with citations.
+      If it isn't in your material, the tutor says so instead of inventing.</p>
+    <div class="row">
+      <input id="askInput" type="text" placeholder="e.g. Why does the Calvin cycle stop in darkness?">
+      <button id="askBtn" class="primary" type="button">Ask</button>
+    </div>
+    <div id="askAnswer" class="feedback hidden"></div>
+  </section>
+
+  <footer>
+    <p>Built solo in 48 hours for the Edvinci AI Hackathon 2026 (PS-01 · AI for Learning).
+       <a href="https://github.com/Eday25/feynman-loop">Source on GitHub</a> ·
+       Progress is stored only in your browser.</p>
+  </footer>
+</main>
+
+<dialog id="settingsDialog">
+  <h3>Settings</h3>
+  <p class="hint">Optional: add your own free API key for faster, more
+    reliable AI grading. Keys are stored only in this browser's
+    localStorage and sent only to that provider. Without a key, the app
+    uses a free hosted model and falls back to its built-in grounded
+    engine if that is unreachable.</p>
+  <label>Gemini API key <input id="geminiKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+  <label>Groq API key <input id="groqKey" type="password" autocomplete="off" placeholder="gsk_…"></label>
+  <div class="row">
+    <button id="saveSettings" class="primary" type="button">Save</button>
+    <button id="closeSettings" class="ghost" type="button">Close</button>
+  </div>
+</dialog>
+
+<script src="src/core.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/sample.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
