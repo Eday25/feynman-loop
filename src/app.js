@@ -20,7 +20,12 @@
   function setEngine(name) { $('engineBadge').textContent = 'engine: ' + name; }
   function busy(btn, on, label) {
     btn.disabled = on;
-    if (label) { btn.dataset.label = btn.dataset.label || btn.textContent; btn.textContent = on ? label : btn.dataset.label; }
+    if (on && label) {
+      btn.dataset.label = btn.textContent;
+      btn.textContent = label;
+    } else if (!on && btn.dataset.label) {
+      btn.textContent = btn.dataset.label;
+    }
   }
   function saveProgress() {
     try {

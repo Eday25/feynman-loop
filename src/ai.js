@@ -52,7 +52,7 @@
           { role: 'user', content: user }
         ]
       })
-    }, 45000).then(function (res) {
+    }, 25000).then(function (res) {
       if (!res.ok) throw new Error('pollinations ' + res.status);
       return res.json();
     }).then(function (data) {
@@ -74,7 +74,7 @@
         contents: [{ role: 'user', parts: [{ text: user }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
       })
-    }, 45000).then(function (res) {
+    }, 25000).then(function (res) {
       if (!res.ok) throw new Error('gemini ' + res.status);
       return res.json();
     }).then(function (data) {
@@ -102,7 +102,7 @@
           { role: 'user', content: user }
         ]
       })
-    }, 45000).then(function (res) {
+    }, 25000).then(function (res) {
       if (!res.ok) throw new Error('groq ' + res.status);
       return res.json();
     }).then(function (data) {
@@ -132,7 +132,10 @@
     var chain = Promise.reject(new Error('start'));
     providers.forEach(function (p) {
       chain = chain.catch(function () {
-        return attempt(p, system, user, validate).catch(function () {
+        return attempt(p, system, user, validate).catch(function (err) {
+          /* Retry once only when the model replied but JSON was invalid;
+             network/quota failures fall through fast to the next engine. */
+          if (!err || err.message !== 'invalid model JSON') throw err;
           return attempt(p, system + ' Reply with ONLY valid JSON, no prose, no code fences.',
                          user, validate);
         });
