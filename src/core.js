@@ -149,10 +149,15 @@
       splitSentences(chunks[id].text).forEach(function (s) { sentences.push(s); });
     });
     var seen = {};
-    return sentences.filter(function (s) {
+    var unique = sentences.filter(function (s) {
       var k = s.toLowerCase().slice(0, 60);
       if (seen[k]) return false; seen[k] = true; return true;
-    }).sort(function (a, b) { return b.length - a.length; }).slice(0, 5);
+    });
+    /* Pick the most load-bearing sentences, then present them in the
+       order the material wrote them, so lessons read naturally. */
+    var picked = unique.slice()
+      .sort(function (a, b) { return b.length - a.length; }).slice(0, 5);
+    return unique.filter(function (s) { return picked.indexOf(s) >= 0; });
   }
 
   /* Lexical retrieval over chunks (BM25-flavoured). Returns scored chunks. */
